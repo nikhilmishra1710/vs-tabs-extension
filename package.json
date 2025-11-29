@@ -33,27 +33,52 @@
         "menus": {
             "view/title": [
                 {
+                    "command": "tabGroups.createGroup",
+                    "when": "view == tabGroups",
+                    "group": "navigation"
+                },
+                {
                     "command": "tabGroups.refreshGroups",
                     "when": "view == tabGroups",
                     "group": "navigation"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "tabGroups.addFileToTab",
+                    "when": "view == tabGroups && viewItem == group",
+                    "group": "inline"
+                },
+                {
+                    "command": "tabGroups.refreshGroups",
+                    "when": "view == tabGroups && viewItme == file",
+                    "group": "inline"
                 }
             ]
         },
         "commands": [
             {
                 "command": "tabGroups.createGroup",
-                "title": "Groupify: Create Tab Group"
+                "title": "Groupify: Create Tab Group",
+                "icon": {
+                    "dark": "resources/new_group/dark-mode.svg",
+                    "light": "resources/new_group/light-mode.svg"
+                }
             },
             {
                 "command": "tabGroups.addFileToTab",
-                "title": "Groupify: Add file to tab"
+                "title": "Groupify: Add file to tab",
+                "icon": {
+                    "dark": "resources/add_file/dark-mode.svg",
+                    "light": "resources/add_file/light-mode.svg"
+                }
             },
             {
                 "command": "tabGroups.refreshGroups",
                 "title": "Groupify: Refresh Tab Group data",
                 "icon": {
-                    "dark": "resources/tab-group.svg",
-                    "light": "resources/tab-group.svg"
+                    "dark": "resources/refresh/dark-mode.svg",
+                    "light": "resources/refresh/light-mode.svg"
                 }
             }
         ]

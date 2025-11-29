@@ -1,14 +1,14 @@
 import * as vscode from "vscode";
 import { TabGroup } from "../models/tabGroup";
 import { StateService } from "../services/stateService";
-import path from "path";
 import { TabService } from "../services/tabService";
 
 export class TabGroupTreeItem extends vscode.TreeItem {
-    constructor(public readonly label: string, public readonly group_id: string, public readonly collapsibleState: vscode.TreeItemCollapsibleState) {
+    constructor(public readonly label: string, public readonly group_id: string, public readonly collapsibleState: vscode.TreeItemCollapsibleState, public readonly contextValue: string) {
         super(label, collapsibleState);
         this.tooltip = `${this.label}-${this.group_id}`;
         this.description = this.group_id;
+        this.contextValue = contextValue;
     }
 }
 
@@ -42,9 +42,9 @@ export class TabGroupViewProvider implements vscode.TreeDataProvider<TabGroupTre
 
             const groupsData: TabGroupTreeItem[] = groups.map((g) => {
                 if (g.tabs.length) {
-                    return new TabGroupTreeItem(g.label, g.id, vscode.TreeItemCollapsibleState.Collapsed);
+                    return new TabGroupTreeItem(g.label, g.id, vscode.TreeItemCollapsibleState.Collapsed, "group");
                 } else {
-                    return new TabGroupTreeItem(g.label, g.id, vscode.TreeItemCollapsibleState.None);
+                    return new TabGroupTreeItem(g.label, g.id, vscode.TreeItemCollapsibleState.None, "group");
                 }
             });
             console.log("Groups Data: ", groupsData.length);
@@ -52,7 +52,7 @@ export class TabGroupViewProvider implements vscode.TreeDataProvider<TabGroupTre
         } else {
             const tabs: TabGroupTreeItem[] = TabService.getTabsinGroup(StateService.getGroups(), groupElement.group_id).map((t) => {
                 console.log("Name:", t.fileName, "path:", t.filePath);
-                return new TabGroupTreeItem(t.fileName, t.filePath, vscode.TreeItemCollapsibleState.None);
+                return new TabGroupTreeItem(t.fileName, t.filePath, vscode.TreeItemCollapsibleState.None, "file");
             });
             return Promise.resolve(tabs);
         }
