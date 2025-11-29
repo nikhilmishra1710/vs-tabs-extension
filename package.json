@@ -42,11 +42,15 @@
         "commands": [
             {
                 "command": "tabGroups.createGroup",
-                "title": "Create Tab Group"
+                "title": "Groupify: Create Tab Group"
+            },
+            {
+                "command": "tabGroups.addFileToTab",
+                "title": "Groupify: Add file to tab"
             },
             {
                 "command": "tabGroups.refreshGroups",
-                "title": "Refresh Tab Group data",
+                "title": "Groupify: Refresh Tab Group data",
                 "icon": {
                     "dark": "resources/tab-group.svg",
                     "light": "resources/tab-group.svg"
