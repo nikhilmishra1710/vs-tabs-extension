@@ -14,11 +14,12 @@ export class TabService {
             const exists = group.tabs.some((t) => t.fileUri.fsPath === uri.fsPath);
 
             if (!exists) {
+                const relative = vscode.workspace.asRelativePath(uri);
                 group.tabs = [
                     ...group.tabs,
                     {
                         fileName: path.basename(uri.fsPath),
-                        filePath: uri.fsPath,
+                        filePath: relative,
                         fileUri: uri,
                     },
                 ];

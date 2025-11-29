@@ -50,8 +50,18 @@
                     "group": "inline"
                 },
                 {
-                    "command": "tabGroups.refreshGroups",
-                    "when": "view == tabGroups && viewItme == file",
+                    "command": "tabGroups.deleteGroup",
+                    "when": "view == tabGroups && viewItme == group",
+                    "group": "inline"
+                },
+                {
+                    "command": "tabGroups.closeGroup",
+                    "when": "view == tabGroups && viewItme == group",
+                    "group": "inline"
+                },
+                {
+                    "command": "tabGroups.removeFileInGroup",
+                    "when": "view == tabGroups && viewItem == file",
                     "group": "inline"
                 }
             ]
@@ -79,6 +89,30 @@
                 "icon": {
                     "dark": "resources/refresh/dark-mode.svg",
                     "light": "resources/refresh/light-mode.svg"
+                }
+            },
+            {
+                "command": "tabGroups.deleteGroup",
+                "title": "Groupify: Delete group",
+                "icon": {
+                    "dark": "resources/delete/dark-mode.svg",
+                    "light": "resources/delete/light-mode.svg"
+                }
+            },
+            {
+                "command": "tabGroups.removeFileInGroup",
+                "title": "Groupify: Remove file from group",
+                "icon": {
+                    "dark": "resources/remove_file/dark-mode.svg",
+                    "light": "resources/remove_file/light-mode.svg"
+                }
+            },
+            {
+                "command": "tabGroups.closeGroup",
+                "title": "Groupify: close Group",
+                "icon": {
+                    "dark": "resources/close_group/dark-mode.svg",
+                    "light": "resources/close_group/light-mode.svg"
                 }
             }
         ]

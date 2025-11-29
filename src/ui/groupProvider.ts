@@ -2,13 +2,25 @@ import * as vscode from "vscode";
 import { TabGroup } from "../models/tabGroup";
 import { StateService } from "../services/stateService";
 import { TabService } from "../services/tabService";
+import { fileURLToPath } from "url";
 
 export class TabGroupTreeItem extends vscode.TreeItem {
-    constructor(public readonly label: string, public readonly group_id: string, public readonly collapsibleState: vscode.TreeItemCollapsibleState, public readonly contextValue: string) {
+    constructor(
+        public readonly label: string,
+        public readonly group_id: string,
+        public readonly collapsibleState: vscode.TreeItemCollapsibleState,
+        public readonly contextValue: string,
+        description?: string,
+        command?: vscode.Command
+    ) {
         super(label, collapsibleState);
         this.tooltip = `${this.label}-${this.group_id}`;
-        this.description = this.group_id;
+        this.description = description;
         this.contextValue = contextValue;
+
+        if (command) {
+            this.command = command;
+        }
     }
 }
 
@@ -52,7 +64,11 @@ export class TabGroupViewProvider implements vscode.TreeDataProvider<TabGroupTre
         } else {
             const tabs: TabGroupTreeItem[] = TabService.getTabsinGroup(StateService.getGroups(), groupElement.group_id).map((t) => {
                 console.log("Name:", t.fileName, "path:", t.filePath);
-                return new TabGroupTreeItem(t.fileName, t.filePath, vscode.TreeItemCollapsibleState.None, "file");
+                return new TabGroupTreeItem(t.fileName, groupElement.group_id, vscode.TreeItemCollapsibleState.None, "file", t.filePath, {
+                    command: "tabGroups.openFile",
+                    title: "Open File",
+                    arguments: [t.fileUri],
+                });
             });
             return Promise.resolve(tabs);
         }
