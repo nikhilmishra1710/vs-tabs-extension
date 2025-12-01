@@ -52,8 +52,12 @@ export function activate(context: vscode.ExtensionContext) {
         provider.refresh();
     });
 
-    vscode.commands.registerCommand("tabGroups.openFile", async (fileUri: vscode.Uri) => {
-        await vscode.window.showTextDocument(fileUri);
+    vscode.commands.registerCommand("tabGroups.openFile", async (fileUri: string) => {
+        console.log(fileUri);
+        const uri = vscode.Uri.parse(fileUri); // convert to real Uri
+        console.log(uri);
+        const doc = await vscode.workspace.openTextDocument(uri);
+        await vscode.window.showTextDocument(doc, { preview: false });
     });
 
     vscode.commands.registerCommand("tabGroups.closeGroup", async (selectedGroup: TabGroupTreeItem) => {
@@ -63,17 +67,21 @@ export function activate(context: vscode.ExtensionContext) {
             vscode.window.showErrorMessage("Invalid group selected");
             return;
         }
+        console.log(groups, group);
+        const tabs = vscode.window.tabGroups.all.flatMap((g) => g.tabs);
 
-        const openEditors = vscode.window.visibleTextEditors;
+        for (const tab of tabs) {
+            // tab.input is a TextDocument tab
+            if (tab.input instanceof vscode.TabInputText) {
+                const tabUri = tab.input.uri.toString();
 
-        for (const tab of group.tabs) {
-            const match = openEditors.find((e) => e.document.uri.fsPath === tab.fileUri.fsPath);
-
-            if (match) {
-                await vscode.window.showTextDocument(match.document); // focus it
-                await vscode.commands.executeCommand("workbench.action.closeActiveEditor");
+                const match = group.tabs.find((t) => t.fileUri === tabUri);
+                if (match) {
+                    await vscode.window.tabGroups.close(tab);
+                }
             }
         }
+
         vscode.window.showInformationMessage(`Closed ${group.tabs.length} tabs in group "${selectedGroup.label}"`);
     });
 
@@ -94,6 +102,33 @@ export function activate(context: vscode.ExtensionContext) {
         }
         provider.refresh();
     });
+
+    vscode.workspace.onDidDeleteFiles(async (event) => {
+        handleDeleteEvent(event);
+    });
+
+    async function handleDeleteEvent(event: vscode.FileDeleteEvent) {
+        const groups = StateService.getGroups();
+        let changed = false;
+        console.log(event);
+        for (const deleted of event.files) {
+            const uri = deleted.toString();
+
+            for (const group of groups) {
+                for (const tab of group.tabs) {
+                    if (tab.fileUri === uri) {
+                        tab.fileName = "Deleted";
+                        changed = true;
+                    }
+                }
+            }
+        }
+
+        if (changed) {
+            StateService.saveGroups(groups);
+            vscode.commands.executeCommand("tabGroups.refreshGroups");
+        }
+    }
 }
 
 export function deactivate() {}

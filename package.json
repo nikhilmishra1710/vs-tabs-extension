@@ -51,12 +51,12 @@
                 },
                 {
                     "command": "tabGroups.deleteGroup",
-                    "when": "view == tabGroups && viewItme == group",
+                    "when": "view == tabGroups && viewItem == group",
                     "group": "inline"
                 },
                 {
                     "command": "tabGroups.closeGroup",
-                    "when": "view == tabGroups && viewItme == group",
+                    "when": "view == tabGroups && viewItem == group",
                     "group": "inline"
                 },
                 {

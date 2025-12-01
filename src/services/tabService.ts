@@ -11,7 +11,7 @@ export class TabService {
                 return group;
             }
 
-            const exists = group.tabs.some((t) => t.fileUri.fsPath === uri.fsPath);
+            const exists = group.tabs.some((t) => t.fileUri === uri.fsPath);
 
             if (!exists) {
                 const relative = vscode.workspace.asRelativePath(uri);
@@ -20,7 +20,7 @@ export class TabService {
                     {
                         fileName: path.basename(uri.fsPath),
                         filePath: relative,
-                        fileUri: uri,
+                        fileUri: uri.toString(),
                     },
                 ];
             }
@@ -42,7 +42,7 @@ export class TabService {
     static removeTab(groups: TabGroup[], groupId: string, uri: vscode.Uri) {
         const group = groups.find((g) => g.id === groupId);
         if (group) {
-            group.tabs = group.tabs.filter((t) => t.fileUri !== uri);
+            group.tabs = group.tabs.filter((t) => t.fileUri !== uri.toString());
         }
     }
 }
