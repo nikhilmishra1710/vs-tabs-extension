@@ -117,7 +117,7 @@ export function activate(context: vscode.ExtensionContext) {
             for (const group of groups) {
                 for (const tab of group.tabs) {
                     if (tab.fileUri === uri) {
-                        tab.fileName = "Deleted";
+                        tab.exists = false;
                         changed = true;
                     }
                 }

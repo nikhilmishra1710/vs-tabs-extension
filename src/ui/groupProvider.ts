@@ -11,13 +11,20 @@ export class TabGroupTreeItem extends vscode.TreeItem {
         public readonly collapsibleState: vscode.TreeItemCollapsibleState,
         public readonly contextValue: string,
         description?: string,
-        command?: vscode.Command
+        command?: vscode.Command,
+        public readonly file_exists?: boolean
     ) {
         super(label, collapsibleState);
         this.tooltip = `${this.label}-${this.group_id}`;
         this.description = description;
         this.contextValue = contextValue;
 
+        if (file_exists === false) {
+            this.iconPath = new vscode.ThemeIcon("error");
+            this.label = `${label} (Missing)`;
+            this.tooltip = "File no longer exists";
+            (this as any).strikethrough = true;
+        }
         if (command) {
             this.command = command;
         }
@@ -68,7 +75,7 @@ export class TabGroupViewProvider implements vscode.TreeDataProvider<TabGroupTre
                     command: "tabGroups.openFile",
                     title: "Open File",
                     arguments: [t.fileUri],
-                });
+                }, t.exists);
             });
             return Promise.resolve(tabs);
         }
