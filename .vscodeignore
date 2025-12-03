@@ -9,3 +9,13 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 **/.vscode-test.*
+
+node_modules/**
+src/**
+*.ts
+*.map
+.vscode/**
+.git/**
+.gitignore
+README.md
+package-lock.json
