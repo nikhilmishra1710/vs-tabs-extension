@@ -45,6 +45,11 @@
             ],
             "view/item/context": [
                 {
+                    "command": "tabGroups.showTab",
+                    "when": "view == tabGroups && viewItem == group",
+                    "group": "inline"
+                },
+                {
                     "command": "tabGroups.addFileToTab",
                     "when": "view == tabGroups && viewItem == group",
                     "group": "inline"
@@ -113,6 +118,14 @@
                 "icon": {
                     "dark": "resources/close_group/dark-mode.svg",
                     "light": "resources/close_group/light-mode.svg"
+                }
+            },
+            {
+                "command": "tabGroups.showTab",
+                "title": "Groupify: Open group file",
+                "icon": {
+                    "dark": "resources/show_group/dark-mode.svg",
+                    "light": "resources/show_group/light-mode.svg"
                 }
             }
         ]

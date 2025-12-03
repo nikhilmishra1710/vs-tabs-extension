@@ -40,6 +40,7 @@ export class TabGroupViewProvider implements vscode.TreeDataProvider<TabGroupTre
     readonly onDidChangeTreeData: vscode.Event<TabGroupTreeItem | undefined | null | void> = this._onDidChangeTreeData.event;
 
     refresh(): void {
+        console.log("Refresh called");
         this._onDidChangeTreeData.fire();
     }
 

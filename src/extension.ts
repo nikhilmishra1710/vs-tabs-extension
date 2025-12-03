@@ -5,6 +5,8 @@ import { StateService } from "./services/stateService";
 import path from "path";
 
 export function activate(context: vscode.ExtensionContext) {
+    console.log("Setting up extension", new Date().toISOString());
+
     const provider = new TabGroupViewProvider();
     vscode.window.registerTreeDataProvider("tabGroups", provider);
 
@@ -101,6 +103,50 @@ export function activate(context: vscode.ExtensionContext) {
             StateService.saveGroups(groups);
         }
         provider.refresh();
+    });
+
+    vscode.commands.registerCommand("tabGroups.showTab", async (selectedGroup: TabGroupTreeItem) => {
+        if (selectedGroup) {
+            const groups = StateService.getGroups();
+            const group = groups.find((g) => g.id === selectedGroup.group_id);
+            if (!group) {
+                return;
+            }
+            const tabs = group.tabs;
+            for (const tab of group.tabs) {
+                try {
+                    const uri = vscode.Uri.parse(tab.fileUri); // stored as string
+
+                    // Open the file (or focus existing editor)
+                    const doc = await vscode.workspace.openTextDocument(uri);
+                    await vscode.window.showTextDocument(doc, { preview: false });
+                } catch (e) {
+                    console.error("Error opening file:", tab.fileUri, e);
+
+                    vscode.window.showWarningMessage(`Cannot open: ${tab.fileName}. The file may have been moved or deleted.`, "Remove from Group").then((choice) => {
+                        if (choice === "Remove from Group") {
+                            console.log("TODO");
+                        }
+                    });
+                }
+            }
+        } else {
+            vscode.window.showErrorMessage("No group selected!");
+        }
+    });
+
+    vscode.commands.registerCommand("tabGroups.deleteGroup", async (selectedGroup: TabGroupTreeItem) => {
+        console.log("In delete Command:", selectedGroup);
+        if (selectedGroup) {
+            var groups = StateService.getGroups();
+            console.log("Starting delete");
+            groups = groups.filter((g) => g.id !== selectedGroup.group_id);
+            console.log(groups);
+            StateService.saveGroups(groups);
+            vscode.window.showInformationMessage(`Group ${selectedGroup.label} deleted successfully`);
+
+            provider.refresh();
+        }
     });
 
     vscode.workspace.onDidDeleteFiles(async (event) => {
